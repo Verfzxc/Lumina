@@ -1,0 +1,14 @@
+{
+  "name": "lumina",
+  "version": "1.0.0",
+  "description": "LUMINA — Атмосферный свет с точностью",
+  "scripts": {
+    "sass": "sass --watch scss/main.scss:css/main.css --style expanded",
+    "sass:build": "sass scss/main.scss:css/main.css --style compressed",
+    "serve": "npx -y live-server --port=3000 --no-browser",
+    "dev": "npx -y concurrently \"npm:sass\" \"npm:serve\""
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

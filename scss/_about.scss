@@ -1,0 +1,93 @@
+// =============================================
+// ABOUT Section
+// =============================================
+@use 'variables' as *;
+
+.about {
+  // Only vertical padding — horizontal handled by .container
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  &__title {
+    font-family: $font-headline;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.15;
+    transition: color $transition-theme;
+  }
+
+  &__description {
+    color: var(--text-secondary);
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    transition: color $transition-theme;
+  }
+
+  &__features {
+    display: flex;
+    gap: 1rem;
+  }
+
+  &__feature-card {
+    padding: 1rem;
+    background: var(--bg-surface);
+    border-radius: $radius-md;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: background-color $transition-theme, transform $transition-card;
+
+    &:hover { transform: translateY(-4px); }
+  }
+
+  &__feature-icon {
+    font-size: 1.75rem;
+    color: var(--accent);
+    transition: color $transition-theme;
+  }
+
+  &__feature-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: color $transition-theme;
+  }
+
+  &__image-wrap {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+    &:hover .about__image {
+      transform: scale(1.05);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    transition: transform $transition-image;
+  }
+}

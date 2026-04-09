@@ -1,0 +1,17 @@
+// =============================================
+// LUMINA — Main SCSS Entry
+// =============================================
+
+@use 'variables';
+@use 'base';
+@use 'effects';
+@use 'layout';
+
+// Sections (split by responsibility)
+@use 'hero';
+@use 'about';
+@use 'how-it-works';
+@use 'scenarios';
+@use 'products';
+@use 'tech';
+@use 'cta';

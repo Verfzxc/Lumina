@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="relax">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LUMINA — Формируем атмосферу с точностью. Умная лампа, которая подстраивается под ваше настроение с 4 режимами: Релакс, Фокус, Вечеринка, Ночь." />
+  <meta name="theme-color" content="#0e0e0f" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="LUMINA — Атмосферный свет с точностью" />
+  <meta property="og:description" content="Умная лампа, которая подстраивается под ваше настроение. 4 режима: Релакс, Фокус, Вечеринка, Ночь." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/aida-public/AB6AXuBot8vRoVPKmsn49ClvNNGTtw9nyPlNzfNB32pgxhvFt2lt9CjtuR_RX9rtJbRGEr3m15bkGbruxk-KBe5JTP72xDdIotn2dfAkpu__zWsl69CLm7oHV8c6ca3S4oAMVTkIxOOBA8ML3Fw3Ox63Y422oBM9X5wjHBSdNy3bbCLGckbO-avWq16fqy1nEpCW_8sZcOlAJXUx6w_CwYS-L_eY9D1GN9w9FzS3VJmsN6_MUtFHOCQrsWZKF1ZhOxRbloVqG-VEBtSrQPA" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LUMINA — Атмосферный свет с точностью" />
+  <meta name="twitter:description" content="Умная лампа, которая подстраивается под ваше настроение." />
+
+  <title>LUMINA — Атмосферный свет с точностью</title>
+
+  <!-- Favicon (заменить на реальный при деплое) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- Light Ripple Overlay -->
+  <div id="light-ripple" class="light-ripple"></div>
+
+  <div class="page-wrapper">
+  <!-- ============================================ -->
+  <!-- HEADER -->
+  <!-- ============================================ -->
+  <header class="header">
+    <div class="header__logo">LUMINA</div>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a href="#products" class="header__link">Продукты</a>
+      <a href="#technology" class="header__link">Технологии</a>
+      <a href="#about" class="header__link">О нас</a>
+    </nav>
+    <button class="header__cta" data-open-modal>Купить</button>
+    <button class="header__menu-btn" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- MOBILE MENU -->
+  <!-- ============================================ -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__overlay" data-close-menu></div>
+    <nav class="mobile-menu__content" aria-label="Мобильная навигация">
+      <a href="#products" class="mobile-menu__link" data-close-menu>Продукты</a>
+      <a href="#technology" class="mobile-menu__link" data-close-menu>Технологии</a>
+      <a href="#about" class="mobile-menu__link" data-close-menu>О нас</a>
+      <button class="mobile-menu__cta" data-open-modal data-close-menu>Купить</button>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ============================================ -->
+    <!-- HERO -->
+    <!-- ============================================ -->
+    <section class="hero" id="hero">
+      <div class="hero__bg-glow"></div>
+
+      <div class="hero__content">
+        <div class="hero__mode-label">
+          <span class="hero__mode-line"></span>
+          <span id="hero-mode-label">Утреннее сияние</span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          Свет, который подстраивается под вас
+        </h1>
+
+        <p class="hero__subtitle" id="hero-subtitle">
+          Нажмите на лампу, чтобы почувствовать разницу
+        </p>
+
+        <div class="hero__dots">
+          <div class="hero__dot hero__dot--active"></div>
+          <div class="hero__dot"></div>
+          <div class="hero__dot"></div>
+          <div class="hero__dot"></div>
+        </div>
+
+        <div class="hero__cta-group hero__cta-group--hidden" id="hero-cta-group">
+          <button class="hero__cta-btn hero__cta-btn--primary">Синхронизация с музыкой</button>
+          <button class="hero__cta-btn hero__cta-btn--secondary">Пользовательский пульс</button>
+        </div>
+      </div>
+
+      <!-- Lamp — clickable -->
+      <div class="hero__lamp-container" role="button" tabindex="0" aria-label="Переключить режим освещения">
+        <div class="hero__lamp-glow"></div>
+        <img
+          class="hero__lamp-img"
+          id="hero-lamp-img"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBot8vRoVPKmsn49ClvNNGTtw9nyPlNzfNB32pgxhvFt2lt9CjtuR_RX9rtJbRGEr3m15bkGbruxk-KBe5JTP72xDdIotn2dfAkpu__zWsl69CLm7oHV8c6ca3S4oAMVTkIxOOBA8ML3Fw3Ox63Y422oBM9X5wjHBSdNy3bbCLGckbO-avWq16fqy1nEpCW_8sZcOlAJXUx6w_CwYS-L_eY9D1GN9w9FzS3VJmsN6_MUtFHOCQrsWZKF1ZhOxRbloVqG-VEBtSrQPA"
+          alt="Лампа LUMINA в режиме Релакс"
+          width="560"
+          height="700"
+          loading="eager"
+        />
+        <div class="hero__lamp-overlay"></div>
+        <div class="hero__lamp-hint">
+          <span class="material-symbols-outlined">touch_app</span>
+          <span>Нажмите для смены настроения</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ABOUT -->
+    <!-- ============================================ -->
+    <section class="about container" id="about">
+      <div class="about__grid">
+        <div class="about__text">
+          <h2 class="about__title">Формируем атмосферу с точностью.</h2>
+          <p class="about__description">
+            LUMINA — это не просто источник света, это сенсорный опыт. Созданная из материалов аэрокосмического класса и запатентованной LED-технологии, она имитирует естественную смену солнечного света, подстраиваясь под ваш циркадный ритм.
+          </p>
+          <div class="about__features">
+            <div class="about__feature-card">
+              <span class="material-symbols-outlined about__feature-icon">flare</span>
+              <p class="about__feature-label"><span lang="en">98+ CRI</span> Индекс</p>
+            </div>
+            <div class="about__feature-card">
+              <span class="material-symbols-outlined about__feature-icon">energy_savings_leaf</span>
+              <p class="about__feature-label">Эко-точность</p>
+            </div>
+          </div>
+        </div>
+        <div class="about__image-wrap">
+          <img
+            class="about__image"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw5aBKfKAtMRzI05Xmr2Dcd4yW5hSVOhdH9n5og4Gmaa6Vd8hsTwp4epzkOs-MKLbYPvQjHKgbw-VKrV62x7RL0KZx6XQYDKhcbVLr8FNMRt1d-MaNN2vz76Eqjt1opcBOExvs0BR9VAhuKRt1j1a1LC50-4ha1h3rT-3FyGCF9ZBGwnbHgr40s7BBH7Ob47e6aE1gk0RV6UaxW8J3gRJ4vv4qtzGOP5nvRY9v_QlZ-Wms5nzxVxa5UX_gl8rktaMf-mnhs6tyVIo"
+            alt="Макро-деталь поверхности лампы LUMINA с золотым светом"
+            width="600"
+            height="500"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- HOW IT WORKS -->
+    <!-- ============================================ -->
+    <section class="how-it-works" id="technology">
+      <div class="container">
+        <h2 class="how-it-works__title">Бесшовное взаимодействие</h2>
+        <div class="how-it-works__grid">
+
+          <div class="how-it-works__card glass-panel">
+            <div class="how-it-works__icon-wrap">
+              <span class="material-symbols-outlined how-it-works__icon">touch_app</span>
+            </div>
+            <h3 class="how-it-works__card-title">Тактильное управление</h3>
+            <p class="how-it-works__card-desc">Настраивайте яркость и теплоту простым касанием алюминиевого корпуса.</p>
+          </div>
+
+          <div class="how-it-works__card glass-panel">
+            <div class="how-it-works__icon-wrap">
+              <span class="material-symbols-outlined how-it-works__icon">settings_input_antenna</span>
+            </div>
+            <h3 class="how-it-works__card-title">Умная синхронизация</h3>
+            <p class="how-it-works__card-desc">Мгновенное подключение к экосистеме, реагирование на ваше расписание и присутствие.</p>
+          </div>
+
+          <div class="how-it-works__card glass-panel">
+            <div class="how-it-works__icon-wrap">
+              <span class="material-symbols-outlined how-it-works__icon">auto_awesome</span>
+            </div>
+            <h3 class="how-it-works__card-title">Адаптивный ИИ</h3>
+            <p class="how-it-works__card-desc">Изучает ваши предпочтения, создавая идеальное настроение для каждого часа.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCENARIOS -->
+    <!-- ============================================ -->
+    <section class="scenarios container">
+      <div class="scenarios__grid">
+
+        <div class="scenarios__card scenarios__card--wide" data-theme="relax" tabindex="0">
+          <img class="scenarios__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9OMqojqL8zFkzxL35VBdJXEWnNxDJo3L17go7AUFx7xmjgPJPsRXiNXlqOHlss7SFNhFEBaNv8oiDT09sK8bKXfvpJ-PUbSDoDa7aMuK1oAD5V7I2kMlVRx2kFX6LawmjIAPVDXurzg9WXtMmWrgk-MxYqtvO9lVPKcZ1ku7h63d0jB9iLBqLJMiy6ojj6LJfeV0M1lE4DFuwNBbxS36450kqvnwW7XRPYhTR2TM48DmORgrUOf_a_B8Bcbl_iG9illlux4TMU5A" alt="Идеальное пробуждение" width="800" height="400" loading="lazy" />
+          <div class="scenarios__overlay">
+            <span class="scenarios__label">Утреннее сияние</span>
+            <h4 class="scenarios__card-title">Идеальное пробуждение</h4>
+          </div>
+        </div>
+
+        <div class="scenarios__card" data-theme="focus" tabindex="0">
+          <img class="scenarios__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeDGYv071KojBRJAwe0MMEuOly_vmzFPH5SNHX2ZxDyIusN1Fa23ZvYNHJOEzO8QFemEFyDplQr4C2oxq4lP8GYzkptTdWiLo895e1W_EuU282BI2j8YLln1XsTQF8-FvNBH7wRZtBbc_mkspX6jcgPgZ_Q3EuLVPg_di47X2BqJ3eeJJ_BZZ0kxufY4iZGl0swIBol4TbLnGEmn2GLf0GsDh-SQ7IztIQqr_2idIECywX6wECX3VHje7tUgxmKqTpiihWG2Ms3ow" alt="Глубокая работа" width="400" height="400" loading="lazy" />
+          <div class="scenarios__overlay">
+            <h4 class="scenarios__card-title">Глубокая работа</h4>
+          </div>
+        </div>
+
+        <div class="scenarios__card" data-theme="party" tabindex="0">
+          <img class="scenarios__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGNTvJh_N7cNrYmJHXGa82oLNUXqEn392nazDU31S9-ufoSVMeFjY62LCnDyKzzJvsET9BOgIIuepLiyh_ii7xlYAs6JkztfawKVI_92x_NLWkYF7vpmvDxQnGq70fN5WArdCBQVm5tzEPjnM4mRyvyLwrK8ZaWohnkegRWVBkHqZp6NwSLAdiBQ2gvcxd2GvoA-100kHXH3UV-iCpA1I9WDIYY1aGcSGY5Eqs2OMl1dAGASIXlA_6zI5nMeOWeqxqHkOh4p7jEaM" alt="Вечерний приём" width="400" height="400" loading="lazy" />
+          <div class="scenarios__overlay">
+            <h4 class="scenarios__card-title">Вечерний приём</h4>
+          </div>
+        </div>
+
+        <div class="scenarios__card scenarios__card--wide" data-theme="night" tabindex="0">
+          <img class="scenarios__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC95oJSEmYemr_6fBlNwEkC-_w6alDRHqGz182wtbHFcN9wnig_4qywhuXP5Xnq14SJB-SiGYHqNws0UnzPL5ZYwIzAK9WEG1QRQ3-S-vHvt7CHucPGaklrbC-6V5Ez_Mnfxva_2zD_BhC4efx6wTR_xXh1e4Zizn72hdHq5TRZ_tBw_YTvQQIdzTFM17YCUGl6MH8kzJ5MAtUsjjXp3KhTKiMzyzXlf-EoZ5M1QkRCpL4rzYN51bK-Q0aAZoKyYA5TTfDu_zyfzg8" alt="Кинематографические ночи" width="800" height="400" loading="lazy" />
+          <div class="scenarios__overlay">
+            <h4 class="scenarios__card-title">Кинематографические ночи</h4>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PRODUCTS — 6 реальных ламп -->
+    <!-- ============================================ -->
+    <section class="products container" id="products">
+      <div class="products__header">
+        <h2 class="products__title">Коллекция</h2>
+        <a href="#products" class="products__link">
+          Смотреть все <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+      <div class="products__grid">
+
+        <!-- 1. Настольная лампа -->
+        <div class="products__card">
+          <div class="products__img-wrap">
+            <img class="products__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb-4cilS4VPsvFPh3hlDcfYZKvmW1IYLh41NBMhTkc_fhpYfqi6VBZwULay6e9yzc4efIc3wbx4x_316wejTtzmB7wCPemvwvyLPC01lZEHHsYnfVpCsHsxiZZP0V3EhVAXpbivGEzVPnMQtJbZLrapTmnbuPx4QNWVtK7HgsW8HxNyLFURRRWMx-iNrvVH03BzeMl79_RYMu0FE21PqJsGyF_5i3J1c9D5I_-XjdPcd8Yomo7fXoWubZbwNgFDtN_OuVOO8MMUx0" alt="Lumina Настольная" width="400" height="400" loading="lazy" />
+          </div>
+          <div class="products__info">
+            <div>
+              <h3 class="products__name">Lumina Настольная</h3>
+              <p class="products__sub">Компактная для рабочего стола</p>
+            </div>
+            <span class="products__price" lang="en">$249</span>
+          </div>
+        </div>
+
+        <!-- 2. Напольная лампа -->
+        <div class="products__card">
+          <div class="products__img-wrap">
+            <div class="products__badge">Премиум</div>
+            <img class="products__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPeVRx6kmbexKzE7tdPpVFvwZUUmCmanruVjzsdTiEJpUPCmF_tYCzBGBTT5fJCJYrOpYmmkt7OdWBlxrqMOc7JTmHaYb0xPZHq-rT_fP-L5UccxdBkkY0HWqi5fDzYHEYfkGDDN4BjSManIkBMX4JwTRoIi_ac1S3FndyaJJgThukf9NX1RoRAJwP54wqBhVk0gb23ywZfG_j_bRGMKrnPEalhhZiRfx7JewiF5XM6oXTrq5Y0wnEHCgmbJTcCD_3MPGSU5oflUw" alt="Lumina Напольная" width="400" height="400" loading="lazy" />
+          </div>
+          <div class="products__info">
+            <div>
+              <h3 class="products__name">Lumina Напольная</h3>
+              <p class="products__sub">Мастер атмосферы</p>
+            </div>
+            <span class="products__price" lang="en">$499</span>
+          </div>
+        </div>
+
+        <!-- 3. Подвесная лампа -->
+        <div class="products__card">
+          <div class="products__img-wrap">
+            <img class="products__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPzM0OvuCDQC8g5woNLX6RxPkhxZsiCwjW-KAzypliSRmxlJRsLw5lbl1fBnKkBgf3zbGy4FlVO1fEh4WAfLPS1nXV8diU8kciOkxXBC1fs19WOzUnIki0HZisB6qhWY-UCdEErWUuBlbyAjA3UQqsKkXvX0c2fBm73Fs9gbC0-4OyOBUGfjxzuyofYsLVX2YbN_Iwm6oZDGD4xbuR1Jh82Ije9uF0F9vW7ZbZcmcoOepHrfSMzkBKVo2DA-3-PnlgG9wJ2sHd0So" alt="Lumina Подвесная" width="400" height="400" loading="lazy" />
+          </div>
+          <div class="products__info">
+            <div>
+              <h3 class="products__name">Lumina Подвесная</h3>
+              <p class="products__sub">Скульптурный подвес</p>
+            </div>
+            <span class="products__price" lang="en">$389</span>
+          </div>
+        </div>
+
+        <!-- 4. Настенная лампа -->
+        <div class="products__card">
+          <div class="products__img-wrap">
+            <div class="products__badge">Новинка</div>
+            <img class="products__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBot8vRoVPKmsn49ClvNNGTtw9nyPlNzfNB32pgxhvFt2lt9CjtuR_RX9rtJbRGEr3m15bkGbruxk-KBe5JTP72xDdIotn2dfAkpu__zWsl69CLm7oHV8c6ca3S4oAMVTkIxOOBA8ML3Fw3Ox63Y422oBM9X5wjHBSdNy3bbCLGckbO-avWq16fqy1nEpCW_8sZcOlAJXUx6w_CwYS-L_eY9D1GN9w9FzS3VJmsN6_MUtFHOCQrsWZKF1ZhOxRbloVqG-VEBtSrQPA" alt="Lumina Настенная" width="400" height="400" loading="lazy" />
+          </div>
+          <div class="products__info">
+            <div>
+              <h3 class="products__name">Lumina Настенная</h3>
+              <p class="products__sub">Бра с атмосферой</p>
+            </div>
+            <span class="products__price" lang="en">$199</span>
+          </div>
+        </div>
+
+        <!-- 5. Мини лампа -->
+        <div class="products__card">
+          <div class="products__img-wrap">
+            <img class="products__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChW5sJutVXuPfCph0FULGNWP4CJ5IuQLrDwlE2f8Ft-ihZxsXXb4iOzdozMZsVR9JtGCqUrwcept9oJXD3_gCyDiCYg9BFXX6GV2MI91IAYHUpBVmUwHwbHi0_gaIJBdcqn_YNBjOYipOmieTVaixd8ehrzwI7R2HW26Cx7bazxxxkZZ14h9xRE_3jbJVwQJuPl4YoCwDr_rHrN8BaLgg0rJOd4ro5OUgck6Gp9qDky86DlKdL_1REekfpldPokyY_G6UV9ud_DwA" alt="Lumina Мини" width="400" height="400" loading="lazy" />
+          </div>
+          <div class="products__info">
+            <div>
+              <h3 class="products__name">Lumina Мини</h3>
+              <p class="products__sub">Компактный ночник</p>
+            </div>
+            <span class="products__price" lang="en">$149</span>
+          </div>
+        </div>
+
+        <!-- 6. Про лампа -->
+        <div class="products__card">
+          <div class="products__img-wrap">
+            <div class="products__badge" lang="en">PRO</div>
+            <img class="products__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASL7fX_YbNOVMJ9eMe4pmubMiOa9m4NJbWS_q3yYgo8BLBMG5CRctq_y2J_ytKeOHVAepoPlamtXtSaz3Eu2rLs5Vz6UOFBBcCOVzqV3llPaGtF_bvxjv_D5gs9F62gx3r3BLhMJjkj7nV33LGHbbbSZedGEWRisIsbiIK1vMN8JNFNO0BH0fgZ4NfDLZDRNPYYxFvAHbXbhQ1Ih1QEwApqN38Ku9ZdwmN2_Q5UvgUGLslcLPKW65Xxs2SMwxzeOBZSyvpxN0l2pQ" alt="Lumina Студио" width="400" height="400" loading="lazy" />
+          </div>
+          <div class="products__info">
+            <div>
+              <h3 class="products__name">Lumina Студио</h3>
+              <p class="products__sub">Профессиональный свет</p>
+            </div>
+            <span class="products__price" lang="en">$699</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- TECH -->
+    <!-- ============================================ -->
+    <section class="tech container">
+      <div class="tech__grid">
+
+        <!-- Intensity Slider -->
+        <div class="tech__card tech__card--wide glass-panel">
+          <div class="tech__card-header">
+            <div>
+              <span class="tech__card-overline">Интенсивность</span>
+              <h3 class="tech__card-title">Яркость</h3>
+            </div>
+            <span class="material-symbols-outlined tech__card-icon">light_mode</span>
+          </div>
+          <div class="tech__slider">
+            <div class="tech__mode-chips">
+              <button class="tech__chip tech__chip--active" data-theme="relax">
+                <span class="material-symbols-outlined tech__chip-icon">spa</span>
+                <span class="tech__chip-label">Релакс</span>
+              </button>
+              <button class="tech__chip" data-theme="focus">
+                <span class="material-symbols-outlined tech__chip-icon">lightbulb</span>
+                <span class="tech__chip-label">Фокус</span>
+              </button>
+              <button class="tech__chip" data-theme="party">
+                <span class="material-symbols-outlined tech__chip-icon">celebration</span>
+                <span class="tech__chip-label">Вечеринка</span>
+              </button>
+              <button class="tech__chip" data-theme="night">
+                <span class="material-symbols-outlined tech__chip-icon">bedtime</span>
+                <span class="tech__chip-label">Ночь</span>
+              </button>
+            </div>
+            <input type="range" class="tech__range-slider" id="brightness-slider" min="0.2" max="1.5" step="0.01" value="1" aria-label="Яркость" />
+          </div>
+        </div>
+
+        <!-- Frequency -->
+        <div class="tech__card glass-panel">
+          <span class="material-symbols-outlined tech__freq-icon">equalizer</span>
+          <div class="tech__card-footer">
+            <h3 class="tech__card-title">Частота</h3>
+            <p class="tech__card-sub"><span lang="en">128 BPM</span> Пульс</p>
+          </div>
+        </div>
+
+        <!-- Palette -->
+        <div class="tech__card glass-panel tech__card--gradient">
+          <div class="tech__palette-dots">
+            <div class="tech__palette-dot tech__palette-dot--purple"></div>
+            <div class="tech__palette-dot tech__palette-dot--red"></div>
+            <div class="tech__palette-dot tech__palette-dot--blue"></div>
+          </div>
+          <div class="tech__card-footer">
+            <h3 class="tech__card-title">Неоновый микс</h3>
+            <p class="tech__card-sub">Палитра киберпанк</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CTA -->
+    <!-- ============================================ -->
+    <section class="cta">
+      <div class="cta__glow"></div>
+      <div class="cta__content">
+        <h2 class="cta__title">Измени настроение в своём доме сейчас.</h2>
+        <p class="cta__subtitle">
+          Откройте будущее персональной атмосферы. Лимитированные модели уже доступны.
+        </p>
+        <div class="cta__buttons">
+          <button class="cta__btn cta__btn--primary" data-open-modal>Купить сейчас</button>
+          <button class="cta__btn cta__btn--secondary" data-open-modal>Подать заявку <span lang="en">PRO</span></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================ -->
+  <footer class="footer">
+    <div class="footer__brand">
+      <div class="footer__logo">LUMINA</div>
+      <p class="footer__copy">
+        © <span id="footer-year">2026</span> LUMINA. Формируем атмосферу с точностью.
+      </p>
+      <div class="footer__social">
+        <a href="#!" class="footer__social-link" lang="en">Instagram</a>
+        <a href="#!" class="footer__social-link" lang="en">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer__links">
+      <div class="footer__col">
+        <p class="footer__col-title">Навигация</p>
+        <a href="#products" class="footer__col-link">Продукты</a>
+        <a href="#technology" class="footer__col-link">Технологии</a>
+        <a href="#about" class="footer__col-link">О нас</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title">Поддержка</p>
+        <a href="#!" class="footer__col-link">Контакты</a>
+        <a href="#!" class="footer__col-link">Конфиденциальность</a>
+        <a href="#!" class="footer__col-link">Доставка</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BOTTOM NAV -->
+  <!-- ============================================ -->
+  <nav class="bottom-nav" aria-label="Переключение режимов">
+    <button class="bottom-nav__item bottom-nav__item--active" data-theme="relax" aria-label="Режим Релакс">
+      <span class="material-symbols-outlined filled">spa</span>
+      <span class="bottom-nav__label">Релакс</span>
+    </button>
+    <button class="bottom-nav__item" data-theme="focus" aria-label="Режим Фокус">
+      <span class="material-symbols-outlined">lightbulb</span>
+      <span class="bottom-nav__label">Фокус</span>
+    </button>
+    <button class="bottom-nav__item" data-theme="party" aria-label="Режим Вечеринка">
+      <span class="material-symbols-outlined">celebration</span>
+      <span class="bottom-nav__label">Вечеринка</span>
+    </button>
+    <button class="bottom-nav__item" data-theme="night" aria-label="Режим Ночь">
+      <span class="material-symbols-outlined">bedtime</span>
+      <span class="bottom-nav__label">Ночь</span>
+    </button>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- MODAL -->
+  <!-- ============================================ -->
+  <div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__content glass-panel">
+      <button class="modal__close" data-close-modal aria-label="Закрыть">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <h3 class="modal__title" id="modal-title">Оформление заявки</h3>
+      <p class="modal__subtitle">Оставьте свои данные, и мы свяжемся с вами в ближайшее время.</p>
+      <form class="modal__form" id="order-form">
+        <div class="modal__field">
+          <label class="modal__label" for="user-name">Имя</label>
+          <input class="modal__input" type="text" id="user-name" name="name" required placeholder="Ваше имя" minlength="2" />
+        </div>
+        <div class="modal__field">
+          <label class="modal__label" for="user-phone">Номер телефона</label>
+          <input class="modal__input" type="tel" id="user-phone" name="phone" required placeholder="+7 (999) 000-00-00" pattern="^[\+]?[0-9\s\-\(\)]{10,20}$" title="Введите корректный номер телефона" />
+        </div>
+        <button class="modal__submit" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TOAST NOTIFICATION -->
+  <!-- ============================================ -->
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true">
+    <span class="material-symbols-outlined toast__icon">check_circle</span>
+    <p class="toast__message"></p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+// =============================================
+// CTA Section
+// =============================================
+@use 'variables' as *;
+
+.cta {
+  padding: 10rem 2rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+
+  &__glow {
+    position: absolute;
+    inset: 0;
+    background: var(--accent-10);
+    filter: blur(150px);
+    z-index: 0;
+    transition: background $transition-theme;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-family: $font-headline;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    transition: color $transition-theme;
+  }
+
+  &__subtitle {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    transition: color $transition-theme;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+
+    @media (min-width: $bp-mobile) {
+      flex-direction: row;
+    }
+  }
+
+  &__btn {
+    padding: 1.25rem 2.5rem;
+    border-radius: $radius-full;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform $transition-fast, box-shadow $transition-card, background-color $transition-theme, color $transition-theme;
+
+    &--primary {
+      background: var(--accent);
+      color: var(--accent-on);
+      box-shadow: 0 0 40px 10px var(--accent-glow);
+
+      &:hover { transform: scale(1.05); }
+      &:active { transform: scale(0.95); }
+    }
+
+    &--secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--text-dim);
+      &:hover { background: $color-overlay-light; }
+    }
+  }
+}

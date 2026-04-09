@@ -1,0 +1,179 @@
+// =============================================
+// LUMINA — Design Tokens & Theme Variables
+// =============================================
+
+// Fonts
+$font-headline: 'Manrope', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+// Border Radius
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1.5rem;
+$radius-xl: 2rem;
+$radius-full: 9999px;
+
+// Transitions
+$transition-theme: 0.5s ease;
+$transition-fast: 0.2s ease;
+$transition-card: 0.3s ease;
+$transition-image: 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+
+// Breakpoints
+$bp-mobile: 640px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1280px;
+
+// Static colors (theme-independent)
+$color-glass-bg: rgba(26, 25, 27, 0.6);
+$color-header-bg: rgba(9, 9, 11, 0.6);
+$color-header-gradient: rgba(24, 24, 27, 0.5);
+$color-nav-bg: rgba(24, 24, 27, 0.85);
+$color-footer-bg: #09090b;
+$color-overlay-dark: rgba(0, 0, 0, 0.7);
+$color-overlay-light: rgba(255, 255, 255, 0.05);
+
+// Palette dots (static, decorative)
+$color-dot-purple: #c180ff;
+$color-dot-red: #ff716c;
+$color-dot-blue: #38bdf8;
+
+// =============================================
+// Theme System via CSS Custom Properties (Maps)
+// =============================================
+
+$themes: (
+  relax: (
+    bg: #0e0e0f,
+    bg-surface: #131314,
+    bg-card: #1a191b,
+    bg-card-high: #201f21,
+    bg-card-highest: #262627,
+    bg-surface-bright: #2c2c2d,
+    text-primary: #ffffff,
+    text-secondary: #adaaab,
+    text-muted: #767576,
+    text-dim: #484849,
+    accent: #f8a010,
+    accent-dim: #e79400,
+    accent-container: #855300,
+    accent-on: #4a2c00,
+    accent-glow: rgba(248, 160, 16, 0.15),
+    accent-glow-strong: rgba(248, 160, 16, 0.4),
+    accent-select: rgba(248, 160, 16, 0.3),
+    accent-10: rgba(248, 160, 16, 0.1),
+    accent-20: rgba(248, 160, 16, 0.2),
+    ghost-border: rgba(72, 72, 73, 0.15),
+    nav-active-bg: rgba(248, 160, 16, 0.15),
+    nav-active-text: #f8a010,
+    nav-active-ring: rgba(248, 160, 16, 0.5),
+    nav-active-shadow: rgba(248, 160, 16, 0.3),
+    btn-primary-bg: #f7f9fb,
+    btn-primary-text: #5c5f61,
+    lamp-glow-color: rgba(248, 160, 16, 0.3),
+    gradient-start: #855300,
+    gradient-end: #f8a010,
+  ),
+  focus: (
+    bg: #0e0e0f,
+    bg-surface: #131314,
+    bg-card: #1a191b,
+    bg-card-high: #201f21,
+    bg-card-highest: #262627,
+    bg-surface-bright: #2c2c2d,
+    text-primary: #ffffff,
+    text-secondary: #adaaab,
+    text-muted: #767576,
+    text-dim: #484849,
+    accent: #0ea5e9,
+    accent-dim: #0284c7,
+    accent-container: #0c4a6e,
+    accent-on: #ffffff,
+    accent-glow: rgba(14, 165, 233, 0.15),
+    accent-glow-strong: rgba(14, 165, 233, 0.4),
+    accent-select: rgba(14, 165, 233, 0.3),
+    accent-10: rgba(14, 165, 233, 0.1),
+    accent-20: rgba(14, 165, 233, 0.2),
+    ghost-border: rgba(255, 255, 255, 0.05),
+    nav-active-bg: rgba(14, 165, 233, 0.2),
+    nav-active-text: #38bdf8,
+    nav-active-ring: rgba(14, 165, 233, 0.5),
+    nav-active-shadow: rgba(14, 165, 233, 0.3),
+    btn-primary-bg: #0ea5e9,
+    btn-primary-text: #ffffff,
+    lamp-glow-color: rgba(14, 165, 233, 0.3),
+    gradient-start: #0c4a6e,
+    gradient-end: #0ea5e9,
+  ),
+  party: (
+    bg: #0e0e0f,
+    bg-surface: #131314,
+    bg-card: #1a191b,
+    bg-card-high: #201f21,
+    bg-card-highest: #262627,
+    bg-surface-bright: #2c2c2d,
+    text-primary: #ffffff,
+    text-secondary: #adaaab,
+    text-muted: #767576,
+    text-dim: #484849,
+    accent: #c180ff,
+    accent-dim: #9c48ea,
+    accent-container: #560094,
+    accent-on: #33005b,
+    accent-glow: rgba(193, 128, 255, 0.15),
+    accent-glow-strong: rgba(193, 128, 255, 0.4),
+    accent-select: rgba(193, 128, 255, 0.3),
+    accent-10: rgba(193, 128, 255, 0.1),
+    accent-20: rgba(193, 128, 255, 0.2),
+    ghost-border: rgba(255, 255, 255, 0.05),
+    nav-active-bg: rgba(193, 128, 255, 0.2),
+    nav-active-text: #c180ff,
+    nav-active-ring: rgba(193, 128, 255, 0.5),
+    nav-active-shadow: rgba(193, 128, 255, 0.3),
+    btn-primary-bg: #c180ff,
+    btn-primary-text: #33005b,
+    lamp-glow-color: rgba(193, 128, 255, 0.3),
+    gradient-start: #560094,
+    gradient-end: #c180ff,
+  ),
+  night: (
+    bg: #0a0a0b,
+    bg-surface: #101012,
+    bg-card: #161618,
+    bg-card-high: #1c1c1e,
+    bg-card-highest: #222224,
+    bg-surface-bright: #282829,
+    text-primary: #e0e0e2,
+    text-secondary: #8a8a8c,
+    text-muted: #5a5a5c,
+    text-dim: #3a3a3c,
+    accent: #38bdf8,
+    accent-dim: #0284c7,
+    accent-container: #0c4a6e,
+    accent-on: #ffffff,
+    accent-glow: rgba(14, 165, 233, 0.08),
+    accent-glow-strong: rgba(14, 165, 233, 0.2),
+    accent-select: rgba(14, 165, 233, 0.2),
+    accent-10: rgba(14, 165, 233, 0.06),
+    accent-20: rgba(14, 165, 233, 0.12),
+    ghost-border: rgba(72, 72, 73, 0.1),
+    nav-active-bg: rgba(14, 165, 233, 0.15),
+    nav-active-text: #38bdf8,
+    nav-active-ring: rgba(14, 165, 233, 0.3),
+    nav-active-shadow: rgba(14, 165, 233, 0.15),
+    btn-primary-bg: #f7f9fb,
+    btn-primary-text: #202325,
+    lamp-glow-color: rgba(14, 165, 233, 0.15),
+    gradient-start: #0c4a6e,
+    gradient-end: #38bdf8,
+  ),
+);
+
+@each $name, $tokens in $themes {
+  [data-theme="#{$name}"] {
+    @each $key, $value in $tokens {
+      --#{$key}: #{$value};
+    }
+  }
+}
